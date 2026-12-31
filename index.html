@@ -648,7 +648,7 @@
 
                     const title = document.createElement('h3');
                     title.className = 'project-title';
-                    title.textContent = project.title;
+                    title.textContent = project.title.replace(/\s*\(\s*ongoing\s*\)/gi, '').trim();
 
                     const description = document.createElement('p');
                     description.className = 'project-desc';
