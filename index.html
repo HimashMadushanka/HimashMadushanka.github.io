@@ -600,11 +600,16 @@
                     'smartclinic',
                     'sri-lanka-national-grid-bess-optimization'
                 ]);
-                const hiddenProjectTitles = new Set([
+                const hiddenProjectIdentifiers = new Set([
                     'yolo bidirectional people counting',
                     'smartclinic',
                     'sri lanka national grid bess optimization'
                 ]);
+                const normalizeProjectIdentifier = value => String(value || '')
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]+/g, ' ')
+                    .trim()
+                    .replace(/\s+/g, ' ');
                 githubRepositories
                     .filter(repository => repository && !repository.fork && !repository.archived
                         && !repository.private && !/\.github\.io$/i.test(repository.name)
@@ -626,7 +631,15 @@
                     });
 
                 const fragment = document.createDocumentFragment();
-                projects.filter(project => !hiddenProjectTitles.has(project.title.trim().toLowerCase())).forEach(project => {
+                projects.filter(project => {
+                    const titleIdentifier = normalizeProjectIdentifier(project.title);
+                    let repositoryIdentifier = '';
+                    try {
+                        repositoryIdentifier = normalizeProjectIdentifier(new URL(project.url).pathname.split('/').filter(Boolean).pop());
+                    } catch (error) {}
+                    return !hiddenProjectIdentifiers.has(titleIdentifier)
+                        && !hiddenProjectIdentifiers.has(repositoryIdentifier);
+                }).forEach(project => {
                     const card = document.createElement('article');
                     card.className = 'project-card';
 
