@@ -55,11 +55,15 @@ http.createServer((request, response) => {
             return;
         }
 
-        response.writeHead(200, {
+        const headers = {
             'Content-Length': stats.size,
             'Content-Type': mimeTypes[path.extname(filePath).toLowerCase()] || 'application/octet-stream',
             'X-Content-Type-Options': 'nosniff'
-        });
+        };
+        if (path.extname(filePath).toLowerCase() === '.pdf') {
+            headers['Content-Disposition'] = `attachment; filename="${path.basename(filePath)}"`;
+        }
+        response.writeHead(200, headers);
 
         if (request.method === 'HEAD') {
             response.end();
