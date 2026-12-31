@@ -595,10 +595,15 @@
                     'calculator',
                     'global-supply-chain-risk-prediction',
                     'octwave_3.0-compertition',
-                    'dataxnova-competition'
-                    , 'yolo-bidirectional-people-counting'
-                    , 'smartclinic'
-                    , 'sri-lanka-national-grid-bess-optimization'
+                    'dataxnova-competition',
+                    'yolo-bidirectional-people-counting',
+                    'smartclinic',
+                    'sri-lanka-national-grid-bess-optimization'
+                ]);
+                const hiddenProjectTitles = new Set([
+                    'yolo bidirectional people counting',
+                    'smartclinic',
+                    'sri lanka national grid bess optimization'
                 ]);
                 githubRepositories
                     .filter(repository => repository && !repository.fork && !repository.archived
@@ -621,7 +626,7 @@
                     });
 
                 const fragment = document.createDocumentFragment();
-                projects.forEach(project => {
+                projects.filter(project => !hiddenProjectTitles.has(project.title.trim().toLowerCase())).forEach(project => {
                     const card = document.createElement('article');
                     card.className = 'project-card';
 
