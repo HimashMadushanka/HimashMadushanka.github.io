@@ -1,6 +1,6 @@
 [
   {
-    "title": "AgriMind-AI-Agents (Ongoing)",
+    "title": "AgriMind-AI-Agents",
     "description": "Developing an AI system to understand Sinhala-language farmer queries, identify agricultural problems, and provide relevant guidance and recommendations using the Gemini API and AI agents.",
     "tags": ["Python", "NLP", "Machine Learning", "Gemini API", "AI Agents"],
     "url": "https://github.com/HimashMadushanka/AgriMind-AI-Agents"
