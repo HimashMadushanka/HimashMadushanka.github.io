@@ -474,7 +474,7 @@
     <script>
         (async function initializeSiteContent() {
             try {
-                const response = await fetch('site-content.json?v=4');
+                const response = await fetch('site-content.json?v=5');
                 if (!response.ok) throw new Error('Site content could not be loaded');
                 const content = await response.json();
                 if (content.header) document.querySelector('header').innerHTML = content.header;
